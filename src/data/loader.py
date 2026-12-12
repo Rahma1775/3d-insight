@@ -114,6 +114,18 @@ class SimpleTriangleMesh:
         pcd.estimate_normals()
         return pcd
 
+    def simplify_quadric_decimation(self, target_number_of_triangles: int) -> "SimpleTriangleMesh":
+        n_target = max(1, min(int(target_number_of_triangles), len(self.triangles)))
+        idx = np.linspace(0, len(self.triangles) - 1, n_target, dtype=np.int64)
+        return SimpleTriangleMesh(self.vertices.copy(), self.triangles[idx].copy())
+
+    def remove_unreferenced_vertices(self) -> None:
+        if len(self.triangles) == 0:
+            return
+        used, inv = np.unique(self.triangles.ravel(), return_inverse=True)
+        self.vertices = self.vertices[used]
+        self.triangles = inv.reshape(-1, 3).astype(np.int32)
+
 
 def build_triangle_mesh(vertices: np.ndarray, triangles: np.ndarray) -> Any:
     """Create an Open3D TriangleMesh if available, else a pure-NumPy SimpleTriangleMesh."""

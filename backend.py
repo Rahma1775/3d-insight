@@ -33,6 +33,12 @@ import torchvision.transforms as T
 from PIL import Image
 from skimage.morphology import thin as skimage_thin
 
+# Limit PyTorch CPU intra-op threads to prevent CPU throttling on Streamlit Cloud
+try:
+    torch.set_num_threads(1)
+except Exception:  # pragma: no cover
+    pass
+
 try:
     import open3d as o3d
 
@@ -825,7 +831,7 @@ def analyze_mesh_geometry(
 
     Accepts either an Open3D ``TriangleMesh`` or ``(vertices, faces)`` NumPy arrays.
     """
-    if isinstance(mesh_or_vertices, o3d.geometry.TriangleMesh):
+    if hasattr(mesh_or_vertices, "vertices") and hasattr(mesh_or_vertices, "triangles"):
         extracted = extract_mesh_data(mesh_or_vertices)
         verts = extracted["vertices"]
         tris = extracted["faces"]
@@ -997,15 +1003,17 @@ def _prepare_pyvista_geometry(
     geometry: o3d.geometry.TriangleMesh | pv.PolyData | None,
     normalize: bool = True,
 ) -> pv.PolyData:
-    """Prepare a PyVista PolyData from an Open3D mesh, PyVista mesh, or default unit sphere."""
+    """Prepare a PyVista PolyData from an Open3D/Simple mesh, PyVista mesh, or default unit sphere."""
+    if not PYVISTA_AVAILABLE or pv is None:
+        raise RuntimeError("PyVista is not installed in this environment; use render_mesh_view_phong_np instead.")
     if geometry is None:
         return pv.Sphere(radius=1.0, theta_resolution=90, phi_resolution=90)
-    if isinstance(geometry, o3d.geometry.TriangleMesh):
+    if hasattr(geometry, "vertices") and hasattr(geometry, "triangles"):
         mesh_copy = normalize_mesh(geometry, center_method="centroid", target_scale=1.0) if normalize else copy.deepcopy(geometry)
         return open3d_to_pyvista(mesh_copy)
     if isinstance(geometry, pv.PolyData):
         return geometry.copy(deep=True)
-    raise TypeError(f"Unsupported geometry type '{type(geometry).__name__}'. Expected Open3D TriangleMesh, PyVista PolyData, or None.")
+    raise TypeError(f"Unsupported geometry type '{type(geometry).__name__}'. Expected TriangleMesh, PyVista PolyData, or None.")
 
 
 def render_phong_image(
