@@ -1,0 +1,28 @@
+# =============================================================================
+# 3D INSIGHT — Streamlit Community Cloud (Linux CPU) & Local Requirements
+# Recommended Python version on Streamlit Cloud: 3.11 (or 3.12)
+# =============================================================================
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Core numerical & serialization stack (NumPy 1.26.4 + compatible PyArrow)
+numpy==1.26.4
+pyarrow==19.0.1
+pandas>=2.1.0
+scipy>=1.11.0
+PyYAML>=6.0.1
+tqdm>=4.66.0
+
+# 2D Computer Vision, Morphology & SIFT Features (headless for Linux cloud)
+opencv-python-headless>=4.9.0,<4.12.0
+scikit-image>=0.22.0
+Pillow>=10.0.0
+
+# Deep Learning Inference (CPU-only wheels for fast Linux cloud builds)
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+scikit-learn>=1.4.0
+
+# Interactive Studio UI & Visualization
+streamlit>=1.38.0,<2.0.0
+plotly>=5.20.0
+matplotlib>=3.8.0

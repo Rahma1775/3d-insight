@@ -1,0 +1,5 @@
+Model,View_Accuracy,Object_Accuracy,Macro_Precision,Macro_Recall,Macro_F1,Weighted_F1,Params_M,Checkpoint_MB,Inference_ms_per_image,Training_Time_sec,Best_Val_Macro_F1,Best_Epoch
+MobileNetV3_Small,0.8234,0.9284,0.9289,0.9193,0.9229,0.9273,1.078,4.25,7.479,647.9,0.9298,13
+ResNet18,0.8337,0.9262,0.925,0.9203,0.921,0.925,11.311,43.23,3.411,640.3,0.9588,13
+EfficientNet_B0,0.826,0.9196,0.9223,0.9132,0.9144,0.9176,4.339,16.85,11.6,668.8,0.9525,12
+CustomCNN,0.8075,0.8976,0.8998,0.8866,0.8884,0.8946,1.208,4.64,1.651,1397.1,0.9132,22

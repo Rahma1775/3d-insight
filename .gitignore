@@ -1,0 +1,39 @@
+# Virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Kaggle downloaded outputs, working renders & zip archives
+kaggle_output/
+kaggle_working/
+rendered_views/
+*.zip
+*.tar
+*.tar.gz
+*.log
+
+# Large raw ModelNet10 downloads (keep lightweight sample .off meshes under data/raw/ModelNet10/)
+data/raw/*.zip
+data/raw/ModelNet10/**/train/*.off
+
+# Credentials & secrets (NEVER commit)
+.env
+.env.*
+kaggle.json
+access_token
+*.pem
+*.key
+
+# OS / IDE temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+.vscode/
+.idea/

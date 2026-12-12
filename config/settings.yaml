@@ -1,0 +1,61 @@
+# =============================================================================
+# 3D Vision Intelligence Studio — Global Configuration
+# =============================================================================
+project:
+  name: "3D Vision Intelligence Studio"
+  version: "0.2.0"
+
+# Active runtime mode: "local" | "kaggle" | "auto"
+# ("auto" detects Kaggle via /kaggle/working or KAGGLE_KERNEL_RUN_TYPE env var;
+#  can also be overridden via VISION3D_ENV environment variable)
+environment: "local"
+
+dataset:
+  name: "ModelNet10"
+  download_url: "http://3dvision.princeton.edu/projects/2014/3DShapeNets/ModelNet10.zip"
+  mesh_extension: ".off"
+  splits:
+    - "train"
+    - "test"
+  categories:
+    - "bathtub"
+    - "bed"
+    - "chair"
+    - "desk"
+    - "dresser"
+    - "monitor"
+    - "night_stand"
+    - "sofa"
+    - "table"
+    - "toilet"
+  normalization:
+    center_method: "centroid"   # "centroid" or "bbox"
+    target_scale: 1.0           # Unit sphere radius (max distance from origin)
+
+environments:
+  local:
+    dataset_root: "data/raw/ModelNet10"
+    rendered_dir: "data/rendered"
+    processed_dir: "data/processed"
+    checkpoints_dir: "checkpoints"
+    outputs_dir: "outputs"
+    gallery_samples_per_category: 1
+    allow_full_download: false  # Guardrail: prevent full ~450MB+ download locally
+
+  kaggle:
+    dataset_root: "/kaggle/input/modelnet10-princeton-3d-object-dataset/ModelNet10"
+    fallback_dataset_roots:
+      - "/kaggle/input/modelnet10/ModelNet10"
+      - "/kaggle/input/princeton-modelnet10/ModelNet10"
+      - "/kaggle/working/data/raw/ModelNet10"
+    rendered_dir: "/kaggle/working/data/rendered"
+    processed_dir: "/kaggle/working/data/processed"
+    checkpoints_dir: "/kaggle/working/checkpoints"
+    outputs_dir: "/kaggle/working/outputs"
+    gallery_samples_per_category: 1
+    allow_full_download: true
+
+rendering:
+  image_size: [224, 224]
+  num_views: 12
+  elevation_deg: 30.0

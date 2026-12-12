@@ -1,0 +1,95 @@
+{
+  "num_categories": 10,
+  "categories_present": [
+    "bathtub",
+    "bed",
+    "chair",
+    "desk",
+    "dresser",
+    "monitor",
+    "night_stand",
+    "sofa",
+    "table",
+    "toilet"
+  ],
+  "categories_missing": [],
+  "splits": {
+    "train": 0,
+    "test": 10
+  },
+  "total_meshes": 10,
+  "total_bytes": 20996,
+  "total_mb": 0.02,
+  "per_category": [
+    {
+      "category": "bathtub",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 1848
+    },
+    {
+      "category": "bed",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 1104
+    },
+    {
+      "category": "chair",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 2228
+    },
+    {
+      "category": "desk",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 1096
+    },
+    {
+      "category": "dresser",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 1460
+    },
+    {
+      "category": "monitor",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 2470
+    },
+    {
+      "category": "night_stand",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 1464
+    },
+    {
+      "category": "sofa",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 1476
+    },
+    {
+      "category": "table",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 4217
+    },
+    {
+      "category": "toilet",
+      "train": 0,
+      "test": 1,
+      "total": 1,
+      "total_bytes": 3633
+    }
+  ]
+}
